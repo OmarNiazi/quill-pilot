@@ -1,0 +1,22 @@
+/* Ghost-text inline suggestion — rendered by CM6 widget decoration. */
+.quill-pilot-ghost {
+  color: var(--text-faint);
+  opacity: 0.55;
+  font-style: italic;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Small status pill in the status bar. */
+.quill-pilot-status {
+  font-size: var(--font-ui-smaller);
+  opacity: 0.8;
+}
+
+.quill-pilot-status.is-loading {
+  color: var(--text-accent);
+}
+
+.quill-pilot-status.is-error {
+  color: var(--text-error);
+}

@@ -1,0 +1,48 @@
+# Data
+data/raw/
+data/processed/
+texts/
+*.bin
+*.pkl
+*.gz
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Training artifacts
+checkpoints/
+models_archive/
+runs/
+wandb/
+*.pt
+*.pth
+*.ckpt
+
+# Node / Obsidian plugin
+obsidian-plugin/node_modules/
+package-lock.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Env
+.env

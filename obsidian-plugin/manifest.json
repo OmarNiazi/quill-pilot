@@ -1,0 +1,10 @@
+{
+  "id": "quill-pilot",
+  "name": "Quill Pilot",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Local transformer-based text suggester. Connects to your self-hosted Quill Pilot server for inline ghost-text completions.",
+  "author": "OmarNiazi",
+  "authorUrl": "https://github.com/OmarNiazi/quill-pilot",
+  "isDesktopOnly": true
+}

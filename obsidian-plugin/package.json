@@ -1,0 +1,23 @@
+{
+  "name": "quill-pilot-obsidian",
+  "version": "0.1.0",
+  "description": "Obsidian plugin for Quill Pilot text suggestions.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production"
+  },
+  "keywords": ["obsidian", "llm", "autocomplete", "quill-pilot"],
+  "author": "OmarNiazi",
+  "license": "MIT",
+  "devDependencies": {
+    "@codemirror/state": "^6.4.1",
+    "@codemirror/view": "^6.26.3",
+    "@types/node": "^20.11.30",
+    "builtin-modules": "^3.3.0",
+    "esbuild": "0.20.2",
+    "obsidian": "^1.5.7",
+    "tslib": "2.6.2",
+    "typescript": "5.4.5"
+  }
+}

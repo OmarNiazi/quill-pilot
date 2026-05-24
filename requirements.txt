@@ -1,0 +1,10 @@
+torch>=2.0
+tokenizers>=0.19
+datasets>=2.0
+tqdm
+pyyaml
+gutenbergpy
+beautifulsoup4
+lxml
+fastapi
+uvicorn

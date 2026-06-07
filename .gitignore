@@ -33,9 +33,10 @@ wandb/
 obsidian-plugin/node_modules/
 package-lock.json
 
-# IDE
+# IDE / agent tooling
 .vscode/
 .idea/
+.claude/
 *.swp
 *.swo
 

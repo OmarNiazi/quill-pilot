@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import yaml
 
-from src.data.download import download_gutenberg, FANTASY_BOOK_IDS
+from src.data.download import FANTASY_BOOK_IDS
 from src.data.clean import process_all
 from src.data.tokenizer import train_tokenizer
 from src.data.dataset import tokenize_corpus, TextDataset
@@ -32,7 +32,6 @@ def main():
     print("TEST: Downloading 3 books")
     print("=" * 50)
     test_ids = FANTASY_BOOK_IDS[:3]
-    download_gutenberg.__wrapped__ if hasattr(download_gutenberg, '__wrapped__') else None
 
     from src.data.download import download_book
     out_path = Path(test_dir)

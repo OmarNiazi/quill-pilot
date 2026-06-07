@@ -249,36 +249,7 @@ class TextGenerator:
 
         return idx, stop_reason
 
-    def _generate_with_early_stop(
-        self,
-        idx: torch.Tensor,
-        max_new_tokens: int,
-        temperature: float,
-        top_k: int,
-        stop_at_eot: bool,
-    ) -> torch.Tensor:
-        """Mirrors QuillTransformer.generate() but supports early-stop on <|endoftext|>."""
-        import torch.nn.functional as F
-
-        for _ in range(max_new_tokens):
-            idx_cond = idx[:, -self.max_seq_len:]
-            logits, _ = self.model(idx_cond)
-            logits = logits[:, -1, :] / temperature
-
-            if top_k > 0:
-                v, _ = torch.topk(logits, top_k)
-                logits[logits < v[:, [-1]]] = float("-inf")
-
-            probs = F.softmax(logits, dim=-1)
-            next_token = torch.multinomial(probs, num_samples=1)
-            idx = torch.cat([idx, next_token], dim=1)
-
-            if stop_at_eot and self.eot_id is not None and int(next_token.item()) == self.eot_id:
-                break
-
-        return idx
-
-    # --------------------------------------------------------------------- 
+    # --------------------------------------------------------------------- #
     # Metadata
     # --------------------------------------------------------------------- #
 

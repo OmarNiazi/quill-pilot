@@ -37,8 +37,8 @@ from server.generator import TextGenerator
 # Configuration (env vars with sensible defaults)
 # ------------------------------------------------------------------------- #
 
-DEFAULT_CHECKPOINT = REPO_ROOT / "models_archive" / "v1_baseline" / "final.pt"
-DEFAULT_TOKENIZER = REPO_ROOT / "models_archive" / "v1_baseline" / "tokenizer.json"
+DEFAULT_CHECKPOINT = REPO_ROOT / "checkpoints" / "final.pt"
+DEFAULT_TOKENIZER = REPO_ROOT / "data" / "processed" / "tokenizer.json"
 
 CHECKPOINT = Path(os.environ.get("QUILL_CHECKPOINT", str(DEFAULT_CHECKPOINT)))
 

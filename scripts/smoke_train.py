@@ -93,7 +93,7 @@ def main():
 
     total = time.time() - start
     print(f"\nSmoke test complete: {total:.1f}s for 100 steps")
-    print(f"Projected full run (50k steps): {total * 500 / 3600:.1f} hours")
+    print(f"Projected full run (43k steps): {total * 430 / 3600:.1f} hours")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 I wanted to understand how text prediction actually works under the hood, so I trained a small transformer from scratch and wired it up to Obsidian as a writing assistant. It suggests words/sentences as you type, kind of like a local Copilot but for prose.
 
-The model is tiny (~30M params), trained on public domain books from Project Gutenberg. It's not going to blow anyone's mind with quality, but it works and it's fun to watch it try to finish your sentences.
+The model is small (~61M params), trained from scratch on public-domain books from Project Gutenberg plus a slice of filtered web and reference text (FineWeb-Edu, Wikipedia, OpenSubtitles). It's not going to blow anyone's mind with quality, but it works and it's fun to watch it try to finish your sentences.
 
 ## What's in here
 
@@ -43,10 +43,16 @@ Copy `obsidian-plugin/` into `.obsidian/plugins/quill-pilot/` in your vault, ena
 
 ## Model details
 
-- Decoder-only transformer, 8 layers, 576 hidden, 9 attention heads
-- 1024 token context window
+- Decoder-only transformer (RoPE, RMSNorm, SwiGLU), ~61M parameters
+- 8 layers, 576 hidden, 9 attention heads, 1024 token context window
 - 32k BPE vocabulary trained on the same corpus
-- Trained for ~43k steps with AdamW + cosine schedule
+- Trained ~43k steps with AdamW + cosine schedule, mixed precision
+
+### Training run
+
+- Hardware: single RTX 4070 Laptop GPU (8 GB)
+- Wall-clock: ~10 hours
+- Final training loss ≈ 3.27 (perplexity ≈ 26)
 
 ## Notes
 
